@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07140f">
+  <title>POKER ONLINE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♠</span><span>POKER <b>ONLINE</b><small>PRIVATE TABLES · FRIENDS · STRATEGY</small></span></a>
+    <div class="top-user" id="topUser" hidden>
+      <span id="topName"></span><b id="topCoins">0</b><button class="button button-ghost small" id="logoutBtn">ログアウト</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen auth-screen" id="authScreen">
+      <div class="hero-copy">
+        <span class="eyebrow">THE TABLE IS WAITING</span>
+        <h1>YOUR GAME.<br><em>YOUR STRATEGY.</em></h1>
+        <p>友達と楽しむオンライン・テキサスホールデム。<br>コインはゲーム内だけで使用できます。</p>
+        <div class="hero-stats"><div><b>2–9</b><span>PLAYERS</span></div><div><b>10,000</b><span>START COINS</span></div><div><b>24/7</b><span>TABLES</span></div></div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs"><button class="tab active" data-tab="login">ログイン</button><button class="tab" data-tab="register">新規登録</button></div>
+        <form id="authForm">
+          <label>メールアドレス<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>パスワード<input id="password" type="password" minlength="6" required placeholder="6文字以上"></label>
+          <label id="nameField" hidden>プレイヤー名<input id="displayName" maxlength="16" placeholder="テーブルで表示する名前"></label>
+          <button class="button button-gold full" id="authSubmit">ログイン</button>
+        </form>
+        <button class="text-button" id="resetPassword">パスワードを忘れた場合</button>
+        <p class="fine-print">このゲームは娯楽用の仮想コインのみを使用します。現金・景品との交換はできません。</p>
+      </div>
+    </section>
+
+    <section class="screen app-screen" id="appScreen" hidden>
+      <div class="welcome-row"><div><span class="eyebrow">PLAYER LOUNGE</span><h2>ロビー <span class="gold">/ LOBBY</span></h2></div><div class="wallet"><span>YOUR BALANCE</span><b id="walletCoins">10,000</b><small>GAME COINS</small></div></div>
+      <div class="dashboard-grid">
+        <section class="panel create-panel">
+          <div class="panel-heading"><div><span class="eyebrow">FIND YOUR TABLE</span><h3>テーブルに参加</h3></div><span class="panel-icon">♣</span></div>
+          <div class="room-actions">
+            <button class="button button-gold" id="publicRoomBtn">公開ルームを作成</button>
+            <button class="button button-outline" id="privateRoomBtn">プライベートルームを作成</button>
+          </div>
+          <div class="join-row"><input id="roomCodeInput" maxlength="6" placeholder="ルームコード"><button class="button button-dark" id="joinRoomBtn">参加</button></div>
+          <p class="muted">プライベートルームはコードを共有して参加できます。</p>
+        </section>
+        <section class="panel stats-panel">
+          <span class="eyebrow">YOUR RECORD</span><h3>プレイヤー成績</h3>
+          <div class="stats-grid"><div><b id="statWins">0</b><span>勝利</span></div><div><b id="statLosses">0</b><span>敗北</span></div><div><b id="statGames">0</b><span>対戦数</span></div></div>
+          <div class="daily-box"><div><div><b>デイリーボーナス</b><small>1日1回受け取れます</small></div><b class="daily-amount">+500</b></div><button class="button button-outline full" id="dailyBtn">ボーナスを受け取る</button></div>
+        </section>
+      </div>
+      <div class="lower-grid">
+        <section class="panel"><div class="panel-heading"><h3>公開テーブル</h3><button class="text-button" id="refreshRooms">更新 ↻</button></div><div id="publicRooms" class="room-list"><p class="muted">公開テーブルを読み込み中...</p></div></section>
+        <section class="panel"><div class="panel-heading"><h3>ランキング</h3><span class="eyebrow">TOP PLAYERS</span></div><div id="leaderboard" class="leaderboard"><p class="muted">読み込み中...</p></div></section>
+      </div>
+      <section class="panel history-panel"><div class="panel-heading"><h3>最近の対戦履歴</h3><span class="eyebrow">MATCH HISTORY</span></div><div id="historyList" class="history-list"><p class="muted">履歴はまだありません。</p></div></section>
+    </section>
+
+    <section class="screen table-screen" id="tableScreen" hidden>
+      <div class="table-head"><button class="button button-ghost" id="backLobby">← ロビーへ</button><div><span class="eyebrow">TEXAS HOLD'EM</span><h2>PRIVATE TABLE <span id="tableCode"></span></h2></div><button class="button button-outline" id="copyCode">コードをコピー</button></div>
+      <div class="poker-table">
+        <div class="table-center"><span class="eyebrow">COMMUNITY CARDS</span><div class="cards" id="communityCards"><span class="card back">♠</span><span class="card back">♠</span><span class="card back">♠</span><span class="card back">♠</span><span class="card back">♠</span></div><div class="pot">POT <b id="potValue">0</b></div><div id="roundLabel" class="round-label">プレイヤーを待っています</div></div>
+          <div id="seatList" class="seat-list"></div>
+        </div>
+        <div class="table-bottom panel">
+          <div><span class="eyebrow">YOUR ACTION</span><div class="muted" id="turnMessage">ゲーム開始を待っています</div></div>
+          <div class="action-buttons"><button class="button button-outline" id="checkCallBtn" disabled>チェック / コール</button><button class="button button-outline" id="raiseBtn" disabled>レイズ</button><input id="raiseAmount" type="number" min="1" value="100" aria-label="レイズ額"><button class="button button-danger" id="foldBtn" disabled>フォールド</button></div>
+          <div class="host-actions" id="hostActions" hidden><button class="button button-gold" id="startHandBtn">ゲーム開始</button></div>
+        </div>
+        <p class="fine-print">ゲーム用仮想コインのみを使用します。現金との交換・賭け金の換金機能はありません。</p>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
